@@ -9,6 +9,13 @@ description: "Use when the task requires automating a real browser from the term
 Drive a real browser from the terminal using `playwright-cli`. Prefer the bundled wrapper script so the CLI works even when it is not globally installed.
 Treat this skill as CLI-first automation. Do not pivot to `@playwright/test` unless the user explicitly asks for test files.
 
+## Bot-walled pages
+
+If the target serves a bot challenge (Cloudflare Turnstile, a reCAPTCHA loop,
+DataDome, or a 403 a normal browser does not get), stop. Do not add stealth flags,
+override the user agent, or wait longer. Switch to the `cloak-browser` skill, which
+runs a stealth Chromium behind the same Playwright API.
+
 ## Prerequisite check (required)
 
 Before proposing commands, check whether `npx` is available (the wrapper depends on it):

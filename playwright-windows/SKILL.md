@@ -21,6 +21,9 @@ directly — no port proxy.
 2. **OpenCode `browse`** — when the task needs the user's real signed-in browser.
 3. **chrome-devtools-axi** — rare; only when explicitly needed.
 
+Bot detection is not a reason to switch here: this is stock Chrome and will lose
+that fight. For a site that serves a challenge, use `cloak-browser`.
+
 Do not use the user's default browser/profile for routine automation, and never kill
 or restart the user's running Chrome/Brave.
 
