@@ -21,6 +21,7 @@ Re-verify before trusting any of it.
 | **Untracked-vendored** | `kajisho5/ffmpeg-skill` | 1 (`ffmpeg-skill`, v2.17.1) | manual copy of the runtime payload, see below |
 | **Untracked-vendored** | `EL4CTEO/shrink-anything` | 1 (`shrink-anything`) | manual copy of `skills/shrink-anything`, see below |
 | **Untracked-vendored** | `luchasarie/bro-skill` | 1 (`bro-skill`, frontmatter name `bro`) | manual copy; the folder keeps the upstream repo name |
+| **Untracked-vendored** | `davila7/claude-code-templates` | 1 (`vulnerability-scanner`) | manual copy of the three files, see below |
 | Locked | `caldoai/skills` | 2 (`untangle-codebase`, `prune-tests`) | `npx skills update -g` |
 | Locked | `janestreet/agent_skills` | 1 (`socratic-tutor`) | `npx skills update -g` |
 | Local | — | ~25 | never auto-update |
@@ -107,6 +108,26 @@ curl -fsSL https://raw.githubusercontent.com/EL4CTEO/shrink-anything/main/LICENS
 **Re-apply after every sync:** nothing, the file is byte-identical upstream. The
 skill only acts where the `shrink-anything` binary is installed (`scan`, `cut -- <check>`,
 `task`, `verify`, `undo`, `report`); without it the skill has nothing to drive.
+
+### davila7/claude-code-templates `vulnerability-scanner` — untracked, vendored 2026-12-01
+
+The code-audit skill from the aitmpl.com catalog (`davila7/claude-code-templates`). Three
+files, byte-identical upstream, no local edits. It is the only security skill in that
+repo that traces a finding from attacker-controlled source to sink instead of shipping a
+pentest checklist. No lock entry, so `npx skills update` never touches it. Sync:
+
+```bash
+base=https://raw.githubusercontent.com/davila7/claude-code-templates/main/cli-tool/components/skills/security/vulnerability-scanner
+cd ~/.agents/skills/vulnerability-scanner
+for f in SKILL.md references/ai-and-agents.md references/web-and-supply-chain.md; do
+  curl -fsSL "$base/$f" -o "$f"
+done
+curl -fsSL https://raw.githubusercontent.com/davila7/claude-code-templates/main/LICENSE \
+  -o ~/.agents/skills/licenses/vulnerability-scanner-LICENSE
+```
+
+**Re-apply after every sync:** nothing. The skill is read-only and never edits the repo
+it scans. License: MIT, Copyright (c) 2025 Daniel (San) Ávila.
 
 ### mattpocock/skills — three more, locked by hand
 
