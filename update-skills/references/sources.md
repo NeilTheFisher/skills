@@ -11,7 +11,7 @@ Re-verify before trusting any of it.
 | Tier | Source | Skills | Update command |
 |---|---|---|---|
 | Locked | `mattpocock/skills` | 10 (see below) | `npx skills update -g` |
-| Locked | `cursor/plugins` | `fix-merge-conflicts`, `thermo-nuclear-code-quality-review` | `npx skills update -g` |
+| Locked | `cursor/plugins` | `fix-merge-conflicts`, `thermo-nuclear-code-quality-review`, `sharpen` | `npx skills update -g` |
 | Locked | `vercel-labs/agent-skills` | `web-design-guidelines` | `npx skills update -g` |
 | Locked | `Shawnchee/frontend-god-mode` | `frontend-god-mode` | `npx skills update -g` |
 | **Untracked-vendored** | `cloudflare/skills` | 13 | manual copy, see below |
@@ -203,6 +203,20 @@ change, take the update and then re-apply:
 3. `prune-tests` is vendored verbatim — no local edits, so an update needs no re-apply. It
    is single-file and covers the test suite only: `tdd` writes tests, `prune-tests` deletes
    the ones that guard no behavior, and `review-changes` still owns correctness review.
+
+### cursor/plugins `sharpen` — locked by hand, overlaps be-ambitious
+
+Added 2026-12-01 from `pstack/skills/sharpen/SKILL.md` (upstream mirrors it at
+`harness/pstack/claude-code/skills/sharpen`). Byte-identical upstream, single file,
+`disable-model-invocation: true` so it only fires as `/sharpen`. Locked entry written by
+hand against upstream tree `672ef555`; `cursor/plugins` ships no LICENSE file, same as
+the other two skills vendored from it.
+
+It restates the Felix Rieseberg prompt that `be-ambitious` already implements, more
+fully. Keeping both is deliberate: `/sharpen` is the upstream spelling and only runs when
+named, so it never competes with `be-ambitious` for model-invoked triggering. The one
+thing `sharpen` says that `be-ambitious` does not is to prototype any choice an
+experiment can settle; take that into `be-ambitious` if the two ever merge.
 
 ### kajisho5/ffmpeg-skill — copy the payload, not the repo
 
