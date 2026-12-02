@@ -1,9 +1,9 @@
 # Source inventory and landmines
 
-Verified 2026-11-24 for the dzhng `skills/review/` move, the `unslop-ui` 1.0.1 merge and
-`bro-skill`; 2026-11-13 for the animatic pair; 2026-11-17 for `caldoai`'s `prune-tests`;
-2026-11-09 for the mattpocock entries; the cloudflare and ffmpeg sections date from
-2026-10-01 unless noted.
+Verified 2026-12-02 for `emilkowalski/skills`; 2026-11-24 for the dzhng `skills/review/`
+move, the `unslop-ui` 1.0.1 merge and `bro-skill`; 2026-11-13 for the animatic pair;
+2026-11-17 for `caldoai`'s `prune-tests`; 2026-11-09 for the mattpocock entries; the
+cloudflare and ffmpeg sections date from 2026-10-01 unless noted.
 Re-verify before trusting any of it.
 
 ## Sources
@@ -22,6 +22,7 @@ Re-verify before trusting any of it.
 | **Untracked-vendored** | `EL4CTEO/shrink-anything` | 1 (`shrink-anything`) | manual copy of `skills/shrink-anything`, see below |
 | **Untracked-vendored** | `luchasarie/bro-skill` | 1 (`bro-skill`, frontmatter name `bro`) | manual copy; the folder keeps the upstream repo name |
 | **Untracked-vendored** | `davila7/claude-code-templates` | 1 (`vulnerability-scanner`) | manual copy of the three files, see below |
+| **Untracked-vendored** | `emilkowalski/skills` | 1 (`fix-layout-shift`) | manual copy of three files, see below |
 | Locked | `caldoai/skills` | 2 (`untangle-codebase`, `prune-tests`) | `npx skills update -g` |
 | Locked | `janestreet/agent_skills` | 1 (`socratic-tutor`) | `npx skills update -g` |
 | Local | — | ~25 | never auto-update |
@@ -128,6 +129,32 @@ curl -fsSL https://raw.githubusercontent.com/davila7/claude-code-templates/main/
 
 **Re-apply after every sync:** nothing. The skill is read-only and never edits the repo
 it scans. License: MIT, Copyright (c) 2025 Daniel (San) Ávila.
+
+### emilkowalski/skills `fix-layout-shift` — untracked, vendored 2026-12-02
+
+The layout-shift hunting skill announced at
+https://x.com/emilkowalski/status/2128144147479708045. Vendored at upstream
+`f2a50de`; three files, byte-identical, no local edits. It records every page on a
+slow connection at phone and desktop widths, fixes the cause of each shift, and
+produces before/after videos. No lock entry, so `npx skills update -g` never touches
+it. Sync:
+
+```bash
+base=https://raw.githubusercontent.com/emilkowalski/skills/main/skills/fix-layout-shift
+cd ~/.agents/skills/fix-layout-shift
+for f in SKILL.md CATALOG.md scripts/shifts.cjs; do
+  mkdir -p "$(dirname "$f")"
+  curl -fsSL "$base/$f" -o "$f"
+done
+curl -fsSL https://raw.githubusercontent.com/emilkowalski/skills/main/LICENSE \
+  -o ~/.agents/skills/licenses/fix-layout-shift-LICENSE
+```
+
+**Re-apply after every sync:** nothing. Skip upstream's stray `Untitled` file, which
+is a leftover sentence, not part of the skill. `SKILL.md` links `CATALOG.md` and
+`scripts/shifts.cjs`, so install all three or the workflow dangles. The script needs
+`playwright-core` plus ffmpeg installed in the target project, not in this repo.
+License: MIT, Copyright (c) 2026 Emil Kowalski.
 
 ### mattpocock/skills — three more, locked by hand
 
@@ -290,7 +317,7 @@ re-copy. Keep it current when applying updates.
 
 | State | Skills | Re-copy rule |
 |---|---|---|
-| **VERBATIM** — byte-identical to upstream | chisle, chisle-audit, chisle-help, chisle-review, codebase-design, domain-modeling, fix-merge-conflicts, frontend-god-mode, grill-me, grill-with-docs, improve-codebase-architecture, prototype, prune-tests, retro, socratic-tutor, setup-matt-pocock-skills, tdd, thermo-nuclear-code-quality-review, triage, web-design-guidelines; animatic, setup-animatic, react-doctor, shrink-anything, agents-sdk, cloudflare-email-service, cloudflare-one, cloudflare-one-migrations, durable-objects, sandbox-stable, turnstile-spin, workers-best-practices, wrangler; ratchet-files, refactor-change, find-state-machines, find-overengineering | safe: `rm -rf` + `cp -a`, then refresh the lock hash |
+| **VERBATIM** — byte-identical to upstream | chisle, chisle-audit, chisle-help, chisle-review, codebase-design, domain-modeling, fix-layout-shift, fix-merge-conflicts, frontend-god-mode, grill-me, grill-with-docs, improve-codebase-architecture, prototype, prune-tests, retro, socratic-tutor, setup-matt-pocock-skills, tdd, thermo-nuclear-code-quality-review, triage, web-design-guidelines; animatic, setup-animatic, react-doctor, shrink-anything, agents-sdk, cloudflare-email-service, cloudflare-one, cloudflare-one-migrations, durable-objects, sandbox-stable, turnstile-spin, workers-best-practices, wrangler; ratchet-files, refactor-change, find-state-machines, find-overengineering | safe: `rm -rf` + `cp -a`, then refresh the lock hash |
 | **LOCAL-EDIT** — re-apply the note after every sync | `chrome-devtools-axi` (`bunx` not `npx -y`); `untangle-codebase` (step-5 background subagents/deslop); `sandbox-next` + `sandbox-migrate-to-next` (per-topic `1-0-preview/*` routes); `web-perf` (`bunx chrome-devtools-axi` preference merged into the MCP workflow); `unslop-ui` (user-invoked flags, `scripts/`, `tokens.md`/`unslop-fallback.md`); `cloudflare` (~29 `references/*` dirs, de-linked `nextjs-on-cloudflare`) | never take a full sync blindly |
 | **DESLOPPED / REWRITTEN** — started upstream, replaced locally | `deslop` (561-line local scanner vs the 22-line upstream stub) | never re-copy; `npx skills ls -g` must report `Source: local` |
 | **LOCAL** — hand-written, no upstream | the remaining hand-written skills; the harness generates the catalog from their frontmatter | never auto-update |
