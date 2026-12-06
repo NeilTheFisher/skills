@@ -1,6 +1,7 @@
 # Source inventory and landmines
 
-Verified 2026-12-02 for `emilkowalski/skills`; 2026-11-24 for the dzhng `skills/review/`
+Verified 2026-12-06 for `saurabhkumar8112/cyclomatic-complexity-skill`; 2026-12-02 for
+`emilkowalski/skills`; 2026-11-24 for the dzhng `skills/review/`
 move, the `unslop-ui` 1.0.1 merge and `bro-skill`; 2026-11-13 for the animatic pair;
 2026-11-17 for `caldoai`'s `prune-tests`; 2026-11-09 for the mattpocock entries; the
 cloudflare and ffmpeg sections date from 2026-10-01 unless noted.
@@ -23,6 +24,7 @@ Re-verify before trusting any of it.
 | **Untracked-vendored** | `luchasarie/bro-skill` | 1 (`bro-skill`, frontmatter name `bro`) | manual copy; the folder keeps the upstream repo name |
 | **Untracked-vendored** | `davila7/claude-code-templates` | 1 (`vulnerability-scanner`) | manual copy of the three files, see below |
 | **Untracked-vendored** | `emilkowalski/skills` | 1 (`fix-layout-shift`) | manual copy of three files, see below |
+| **Untracked-vendored** | `saurabhkumar8112/cyclomatic-complexity-skill` | 1 (`cyclomatic-complexity`) | manual copy of `skills/cyclomatic-complexity/SKILL.md`, see below |
 | Locked | `caldoai/skills` | 2 (`untangle-codebase`, `prune-tests`) | `npx skills update -g` |
 | Locked | `janestreet/agent_skills` | 1 (`socratic-tutor`) | `npx skills update -g` |
 | Local | — | ~25 | never auto-update |
@@ -155,6 +157,25 @@ is a leftover sentence, not part of the skill. `SKILL.md` links `CATALOG.md` and
 `scripts/shifts.cjs`, so install all three or the workflow dangles. The script needs
 `playwright-core` plus ffmpeg installed in the target project, not in this repo.
 License: MIT, Copyright (c) 2026 Emil Kowalski.
+
+### saurabhkumar8112/cyclomatic-complexity-skill — untracked, vendored 2026-12-06
+
+The complexity refactor skill announced at
+https://x.com/drummatick/status/2129630111112839677. Vendored at upstream `567886f`;
+one file, byte-identical, no local edits. It measures per-function cyclomatic
+complexity, refactors the worst functions first, and reports before/after numbers. No
+lock entry, so `npx skills update -g` never touches it. Sync:
+
+```bash
+base=https://raw.githubusercontent.com/saurabhkumar8112/cyclomatic-complexity-skill/main
+cd ~/.agents/skills/cyclomatic-complexity
+curl -fsSL "$base/skills/cyclomatic-complexity/SKILL.md" -o SKILL.md
+curl -fsSL "$base/LICENSE" -o ~/.agents/skills/licenses/cyclomatic-complexity-LICENSE
+```
+
+**Re-apply after every sync:** nothing. The repo also ships a
+`.claude-plugin/marketplace.json`, which the flat layout does not need. License:
+Apache-2.0.
 
 ### mattpocock/skills — three more, locked by hand
 
