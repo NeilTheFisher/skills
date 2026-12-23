@@ -1,6 +1,7 @@
 # Source inventory and landmines
 
-Verified 2026-12-06 for `saurabhkumar8112/cyclomatic-complexity-skill`; 2026-12-02 for
+Verified 2026-12-23 for `t3dotgg/tstack` and `saurabhkumar8112/cyclomatic-complexity-skill`;
+2026-12-02 for
 `emilkowalski/skills`; 2026-11-24 for the dzhng `skills/review/`
 move, the `unslop-ui` 1.0.1 merge and `bro-skill`; 2026-11-13 for the animatic pair;
 2026-11-17 for `caldoai`'s `prune-tests`; 2026-11-09 for the mattpocock entries; the
@@ -25,6 +26,7 @@ Re-verify before trusting any of it.
 | **Untracked-vendored** | `davila7/claude-code-templates` | 1 (`vulnerability-scanner`) | manual copy of the three files, see below |
 | **Untracked-vendored** | `emilkowalski/skills` | 1 (`fix-layout-shift`) | manual copy of three files, see below |
 | **Untracked-vendored** | `saurabhkumar8112/cyclomatic-complexity-skill` | 1 (`cyclomatic-complexity`) | manual copy of `skills/cyclomatic-complexity/SKILL.md`, see below |
+| **Untracked-vendored** | `t3dotgg/tstack` | 10 (`babysit-pr`, `catch-up`, `council`, `file-pr`, `full-send`, `full-stop`, `leaving-pr-comments`, `modernize`, `sol-loop`, `takeover`) | manual copy of the full `skills/*` folders, see below |
 | Locked | `caldoai/skills` | 2 (`untangle-codebase`, `prune-tests`) | `npx skills update -g` |
 | Locked | `janestreet/agent_skills` | 1 (`socratic-tutor`) | `npx skills update -g` |
 | Local | — | ~25 | never auto-update |
@@ -331,6 +333,32 @@ and snaps their boundaries into the audio's pauses, so cue timing is close but w
 a cue are estimates — re-check any `--filler` cut. Orukeet's own words pass through when that
 backend is selected.
 
+### t3dotgg/tstack: untracked, ten skills
+
+Theo Browne's everyday workflow skills: `babysit-pr`, `catch-up`, `council`, `file-pr`,
+`full-send`, `full-stop`, `leaving-pr-comments`, `modernize`, `sol-loop`, `takeover`.
+Added 2026-10-27; refreshed 2026-12-23 to upstream `b4260d8` (the simplified loop/PR/review
+pass, which also added `catch-up` and the `agents/openai.yaml` metadata files). No lock
+entry, so `npx skills update -g` never touches them. Sync the whole folders, including
+`scripts/` and `agents/`:
+
+```bash
+git clone --depth 1 https://github.com/t3dotgg/tstack.git /tmp/tstack
+for s in babysit-pr catch-up council file-pr full-send full-stop \
+         leaving-pr-comments modernize sol-loop takeover; do
+  rm -rf ~/.agents/skills/"$s"
+  cp -a "/tmp/tstack/skills/$s" ~/.agents/skills/"$s"
+done
+```
+
+**Re-apply after every sync:** nothing; all ten folders are verbatim upstream. `catch-up`
+was the "ketchup" skill added upstream in `2b470e9`. Dependencies are installed beside it:
+`full-send` calls `sol-loop`, `file-pr`, and `babysit-pr`; `full-stop` mirrors `full-send`;
+`takeover` calls `modernize`, `file-pr`, `babysit-pr`, and `leaving-pr-comments`;
+`file-pr`, `babysit-pr`, `modernize`, and `catch-up` use `leaving-pr-comments`. `pr-wait`
+is a Python 3 script and needs executable bits preserved (`cp -a`). License: MIT,
+Copyright (c) 2026 Theo Browne (`licenses/tstack-LICENSE`).
+
 ## Modification state
 
 The tier table says where a skill came from; this says whether the installed copy is safe to
@@ -338,7 +366,7 @@ re-copy. Keep it current when applying updates.
 
 | State | Skills | Re-copy rule |
 |---|---|---|
-| **VERBATIM** — byte-identical to upstream | chisle, chisle-audit, chisle-help, chisle-review, codebase-design, domain-modeling, fix-layout-shift, fix-merge-conflicts, frontend-god-mode, grill-me, grill-with-docs, improve-codebase-architecture, prototype, prune-tests, retro, socratic-tutor, setup-matt-pocock-skills, tdd, thermo-nuclear-code-quality-review, triage, web-design-guidelines; animatic, setup-animatic, react-doctor, shrink-anything, agents-sdk, cloudflare-email-service, cloudflare-one, cloudflare-one-migrations, durable-objects, sandbox-stable, turnstile-spin, workers-best-practices, wrangler; ratchet-files, refactor-change, find-state-machines, find-overengineering | safe: `rm -rf` + `cp -a`, then refresh the lock hash |
+| **VERBATIM** — byte-identical to upstream | chisle, chisle-audit, chisle-help, chisle-review, codebase-design, domain-modeling, fix-layout-shift, fix-merge-conflicts, frontend-god-mode, grill-me, grill-with-docs, improve-codebase-architecture, prototype, prune-tests, retro, socratic-tutor, setup-matt-pocock-skills, tdd, thermo-nuclear-code-quality-review, triage, web-design-guidelines; animatic, setup-animatic, react-doctor, shrink-anything, agents-sdk, cloudflare-email-service, cloudflare-one, cloudflare-one-migrations, durable-objects, sandbox-stable, turnstile-spin, workers-best-practices, wrangler; ratchet-files, refactor-change, find-state-machines, find-overengineering; babysit-pr, catch-up, council, file-pr, full-send, full-stop, leaving-pr-comments, modernize, sol-loop, takeover | safe: `rm -rf` + `cp -a`, then refresh the lock hash |
 | **LOCAL-EDIT** — re-apply the note after every sync | `chrome-devtools-axi` (`bunx` not `npx -y`); `untangle-codebase` (step-5 background subagents/deslop); `sandbox-next` + `sandbox-migrate-to-next` (per-topic `1-0-preview/*` routes); `web-perf` (`bunx chrome-devtools-axi` preference merged into the MCP workflow); `unslop-ui` (user-invoked flags, `scripts/`, `tokens.md`/`unslop-fallback.md`); `cloudflare` (~29 `references/*` dirs, de-linked `nextjs-on-cloudflare`) | never take a full sync blindly |
 | **DESLOPPED / REWRITTEN** — started upstream, replaced locally | `deslop` (561-line local scanner vs the 22-line upstream stub) | never re-copy; `npx skills ls -g` must report `Source: local` |
 | **LOCAL** — hand-written, no upstream | the remaining hand-written skills; the harness generates the catalog from their frontmatter | never auto-update |
